@@ -9,16 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#f5e3b8;font-family:'Playfair Display',Georgia,serif;padding:24px;overflow:hidden;background-color:#2b1608;background-image:linear-gradient(rgba(35,18,6,.52),rgba(23,11,3,.68)),url('khizaan-chaand.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
-.leaf{position:fixed;top:-50px;z-index:1;opacity:.9;animation:fall linear infinite;pointer-events:none;text-shadow:0 8px 16px rgba(0,0,0,.45)}
-@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(46px,52vh,0) rotate(180deg)}100%{transform:translate3d(-24px,112vh,0) rotate(350deg)}}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#f5e3b8;font-family:'Playfair Display',Georgia,serif;padding:24px;overflow:hidden;perspective:900px;background-color:#2b1608;background-image:linear-gradient(rgba(35,18,6,.52),rgba(23,11,3,.68)),url('khizaan-chaand.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+.leaf{position:fixed;top:-70px;z-index:1;pointer-events:none;opacity:.92;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.leaf.blur{filter:blur(1.8px) drop-shadow(0 8px 10px rgba(0,0,0,.4));opacity:.72}
+.leaf.soft{filter:blur(.7px) drop-shadow(0 9px 10px rgba(0,0,0,.42));opacity:.85}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg) rotateY(0deg)}18%{transform:translate3d(52px,14vh,0) rotate(68deg) rotateY(150deg)}38%{transform:translate3d(-38px,38vh,0) rotate(138deg) rotateY(320deg)}58%{transform:translate3d(58px,62vh,0) rotate(212deg) rotateY(500deg)}78%{transform:translate3d(-30px,86vh,0) rotate(288deg) rotateY(650deg)}100%{transform:translate3d(24px,114vh,0) rotate(356deg) rotateY(800deg)}}
 .card{position:relative;z-index:2;max-width:780px;padding:54px 36px;border:1px solid rgba(212,175,55,.6);border-radius:24px;background:rgba(28,14,4,.78);box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 h1{margin:0;font-family:'Cinzel Decorative',Georgia,serif;font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.15;background:linear-gradient(180deg,#fff2b0,#d4af37 55%,#9a7418);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:18px 0 6px;font-size:clamp(1.15rem,3.5vw,1.5rem);color:#ffe9a8}
 .line{margin:16px auto 8px;max-width:600px;font-size:1.12rem;line-height:1.8;font-style:italic;color:#f3e2b6}
 .urdu{margin:20px auto 6px;font-size:clamp(1.35rem,4.5vw,1.8rem);line-height:2;color:#ffd977}
-.note{margin:12px auto 0;max-width:600px;color:#e6cf9c;font-size:1rem;line-height:1.75}
-.guide{margin:10px auto 0;color:#ffe9a8;font-size:1.05rem;font-weight:700;letter-spacing:.02em}
+.guide{margin:14px auto 0;color:#ffe9a8;font-size:1.05rem;font-weight:700;letter-spacing:.02em}
 .buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 a.btn,button.btn{display:inline-block;padding:16px 34px;border-radius:999px;font-family:inherit;font-size:1.15rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
 a.btn{background:linear-gradient(180deg,#f6d978,#c9961e);color:#2b1608;border:none;box-shadow:0 10px 28px rgba(212,175,55,.35)}
@@ -28,20 +29,29 @@ a.btn:hover,button.btn:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
-<span class="leaf" style="left:6%;font-size:30px;animation-duration:11s">🍂</span>
-<span class="leaf" style="left:16%;font-size:24px;animation-duration:15s;animation-delay:2s">🍁</span>
-<span class="leaf" style="left:28%;font-size:34px;animation-duration:13s;animation-delay:5s">🍂</span>
-<span class="leaf" style="left:42%;font-size:22px;animation-duration:17s;animation-delay:1s">🍁</span>
-<span class="leaf" style="left:56%;font-size:30px;animation-duration:14s;animation-delay:6s">🍂</span>
-<span class="leaf" style="left:68%;font-size:24px;animation-duration:12s;animation-delay:3s">🍁</span>
-<span class="leaf" style="left:79%;font-size:34px;animation-duration:16s;animation-delay:7s">🍂</span>
-<span class="leaf" style="left:90%;font-size:26px;animation-duration:13s;animation-delay:4s">🍁</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="maple" viewBox="0 0 100 104">
+<path fill="currentColor" stroke="rgba(70,32,4,.55)" stroke-width="1.4" stroke-linejoin="round" d="M50 1 L55.5 16 L65 5 L63.5 21 L77 11 L71.5 27 L88 20 L77.5 35 L94 35 L79 46 L93 53 L74 56 L84 70 L63 63 L65 80 L53 69 L52 101 L48 101 L47 69 L35 80 L37 63 L16 70 L26 56 L7 53 L21 46 L6 35 L22.5 35 L12 20 L28.5 27 L23 11 L36.5 21 L35 5 L44.5 16 Z"/>
+<path fill="none" stroke="rgba(80,38,5,.5)" stroke-width="1.3" stroke-linecap="round" d="M50 96 L50 18 M50 62 L76 38 M50 62 L24 38 M50 76 L68 58 M50 76 L32 58 M50 44 L63 24 M50 44 L37 24"/>
+</symbol>
+</defs></svg>
+<svg class="leaf" style="left:4%;width:44px;color:#c2410c;animation-duration:15s;animation-delay:-3s"><use href="#maple"/></svg>
+<svg class="leaf blur" style="left:11%;width:30px;color:#d97706;animation-duration:19s;animation-delay:-11s"><use href="#maple"/></svg>
+<svg class="leaf" style="left:18%;width:52px;color:#b45309;animation-duration:17s;animation-delay:-7s"><use href="#maple"/></svg>
+<svg class="leaf soft" style="left:27%;width:34px;color:#eab308;animation-duration:21s;animation-delay:-15s"><use href="#maple"/></svg>
+<svg class="leaf" style="left:36%;width:40px;color:#9a3412;animation-duration:16s;animation-delay:-5s"><use href="#maple"/></svg>
+<svg class="leaf blur" style="left:45%;width:26px;color:#f59e0b;animation-duration:22s;animation-delay:-18s"><use href="#maple"/></svg>
+<svg class="leaf" style="left:54%;width:48px;color:#c05621;animation-duration:18s;animation-delay:-9s"><use href="#maple"/></svg>
+<svg class="leaf soft" style="left:63%;width:32px;color:#a16207;animation-duration:20s;animation-delay:-13s"><use href="#maple"/></svg>
+<svg class="leaf" style="left:71%;width:54px;color:#b91c1c;animation-duration:16s;animation-delay:-2s"><use href="#maple"/></svg>
+<svg class="leaf blur" style="left:79%;width:28px;color:#d97706;animation-duration:23s;animation-delay:-16s"><use href="#maple"/></svg>
+<svg class="leaf" style="left:86%;width:42px;color:#92400e;animation-duration:17s;animation-delay:-8s"><use href="#maple"/></svg>
+<svg class="leaf soft" style="left:93%;width:36px;color:#ea580c;animation-duration:19s;animation-delay:-6s"><use href="#maple"/></svg>
 <main class="card">
 <h1>Little Enigma Diary</h1>
 <p class="sub">Little Enigma 👀🍂 · küçük Gizem</p>
 <p class="line">Urdu shayari aur nasron ki khizaan bhari diary, har safa ek ehsaas, har sher ek kahani.</p>
 <p class="urdu" dir="rtl" lang="ur">کیونکہ خزاں کے بعد بھی بہار آتی ہے 🍁✨</p>
-<p class="note">Diary mein nayi tehreer sirf Little Enigma add karti hai — parhne wale like, comment aur share kar sakte hain. 🍂</p>
 <p class="guide">Like karen, comment karen aur share karen.</p>
 <div class="buttons">
 <a class="btn" href="https://muse.ai/s/little-enigma-diary-xqxz7ixpx0xu64x0xm/aTtBsxpQYvwPQ1n3rRsyuPzXYcUJhS_xE2yww7T-260">📖 Diary Kholo</a>
